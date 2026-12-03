@@ -54,7 +54,7 @@ at user scope, and say what to restart.
 ## Where it lives, and why not PyPI
 
 The server is only useful for the department's site, so it is **not published to
-PyPI**: users install it from git, `uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`.
+PyPI**: users install it from git, `uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.1 ipa-mcp`.
 The `Private :: Do Not Upload` classifier in `pyproject.toml` makes PyPI refuse an
 upload made by mistake; keep it.
 

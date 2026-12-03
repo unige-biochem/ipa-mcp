@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "ipa-mcp",
   "display_name": "biochem-ipa (UNIGE imaging site)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The department's microscopes, protocols, PSF and laser-power records, from your synced copy of the site's library",
   "long_description": "Lets your assistant answer questions about the UNIGE Biochemistry imaging site: which scope has a water objective, whether a laser has lost power since last year, where the PSF of an objective is, what is installed on the lab VMs, where to book. It reads the OneDrive-synced copy of the site's library on your machine, read-only, with no credentials. Experimental.",
   "author": { "name": "Nicolas Chiaruttini", "email": "nicolas.chiaruttini@unige.ch" },

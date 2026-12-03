@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from .library import LISTS_URL, is_placeholder, library_url, page_url
+from .library import LISTS_URL, allowed, is_placeholder, library_url, page_url
 
 OBJECTIVE = re.compile(r"^(?P<mag>\d+(?:\.\d+)?)x-(?P<na>\d{3})-(?P<imm>[a-z]+)(?:-(?P<dup>b))?$")
 
@@ -252,7 +252,8 @@ def builds(lib: Path) -> list[dict]:
 def list_files(lib: Path, folder: Path, max_files: int = 200) -> list[dict]:
     out = []
     for p in sorted(folder.rglob("*")):
-        if not p.is_file():
+        # Checked per file, not only for the folder asked: listing the root must not list private/.
+        if not p.is_file() or not allowed(lib, p):
             continue
         try:
             size = p.stat().st_size

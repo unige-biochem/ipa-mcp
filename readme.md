@@ -49,19 +49,19 @@ folder is not needed afterwards.
 ### By hand (any system, any application)
 
 The server runs straight from the repository with
-`uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`. **Run this once
+`uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.1 ipa-mcp`. **Run this once
 first**, with `--status` at the end: the first run downloads and builds it, which can
 take longer than an application waits for a server to start, and it shows whether the
 library was found. Then register it:
 
-- VS Code: [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_ipa--mcp-0098FF?logo=visualstudiocode)](https://vscode.dev/redirect/mcp/install?name=ipa&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Funige-biochem%2Fipa-mcp%40v0.1.0%22%2C%22ipa-mcp%22%5D%7D)
+- VS Code: [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_ipa--mcp-0098FF?logo=visualstudiocode)](https://vscode.dev/redirect/mcp/install?name=ipa&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Funige-biochem%2Fipa-mcp%40v0.1.1%22%2C%22ipa-mcp%22%5D%7D)
 - Claude Code, for every project, then start a new session:
-  `claude mcp add -s user ipa -- uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`
+  `claude mcp add -s user ipa -- uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.1 ipa-mcp`
 - Claude Desktop: *Settings, Developer, Edit config*, under `mcpServers`:
-  `"ipa": {"command": "uvx", "args": ["--from", "git+https://github.com/unige-biochem/ipa-mcp@v0.1.0", "ipa-mcp"]}`,
+  `"ipa": {"command": "uvx", "args": ["--from", "git+https://github.com/unige-biochem/ipa-mcp@v0.1.1", "ipa-mcp"]}`,
   then quit and reopen it.
 - Anything else: command `uvx`, arguments
-  `--from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`.
+  `--from git+https://github.com/unige-biochem/ipa-mcp@v0.1.1 ipa-mcp`.
 
 The server finds the synced folder by itself (OneDrive's registry on Windows, the
 usual places on macOS). If it does not, set `IPA_LIBRARY` to the folder, or tell the
@@ -80,7 +80,7 @@ latest commit: what you run is what was tested and tagged.
   *Start* in VS Code.
 - **See what it says.** In Claude Code, `/mcp` lists the servers and their state, and
   `claude mcp get ipa` shows where `ipa` is registered.
-- **First start too slow.** Run `uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp --status`
+- **First start too slow.** Run `uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.1 ipa-mcp --status`
   once (or `check.bat`), then restart.
 - **"MCP server ipa already exists".** It is already registered: nothing to do. To
   replace it, `claude mcp remove ipa` first, or run `claude-code.bat` again.

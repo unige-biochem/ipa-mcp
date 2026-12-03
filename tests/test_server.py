@@ -174,6 +174,25 @@ def test_private_is_never_listed(lib):
     with pytest.raises(ValueError):
         ipa_mcp.ipa_files("../")
     assert {f["relative"] for f in ipa_mcp.ipa_files("data/laser-power")} == {"README.md", "laser-power.csv"}
+    for root in (".", ""):  # the whole library, recursively: everything but private/
+        listed = {f["relative"] for f in ipa_mcp.ipa_files(root)}
+        assert "site/registry.json" in listed
+        assert not [r for r in listed if r.lower().startswith("private/")]
+
+
+def test_page_names_stay_in_site(lib):
+    import ipa_mcp
+    (lib / "private" / "secret.md").write_text("PRIVATE", encoding="utf-8")
+    outside = lib.parent / "notes.md"
+    outside.write_text("OUTSIDE", encoding="utf-8")
+    for name in ("..\\private\\secret", "../private/secret", str(outside), str(outside.with_suffix("")),
+                 "..\\notes", "C:notes"):
+        r = ipa_mcp.ipa_page(name)
+        assert "error" in r and "text" not in r, name
+    # what users and pages pass keeps working: an id, its URL, another case
+    assert "Fiji" in ipa_mcp.ipa_page("lab-vms")["text"]
+    assert "Fiji" in ipa_mcp.ipa_page("https://unigech.sharepoint.com/teams/ipa/SitePages/lab-vms.aspx")["text"]
+    assert "Fiji" in ipa_mcp.ipa_page("Lab-VMs")["text"]
 
 
 def test_open_refuses_foreign_urls(lib):

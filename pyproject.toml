@@ -1,6 +1,6 @@
 [project]
 name = "ipa-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for the UNIGE Biochemistry imaging site (biochem-ipa): equipment, protocols, PSF and laser-power records, read from your synced copy of the site's library"
 readme = "readme.md"
 license = "MIT"

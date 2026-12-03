@@ -13,7 +13,7 @@ param(
     [switch]$Remove
 )
 
-$source = "git+https://github.com/unige-biochem/ipa-mcp@v0.1.0"
+$source = "git+https://github.com/unige-biochem/ipa-mcp@v0.1.1"
 $repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $env:PYTHONIOENCODING = "utf-8"

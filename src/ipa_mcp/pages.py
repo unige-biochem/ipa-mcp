@@ -29,12 +29,15 @@ def list_pages(lib: Path) -> list[str]:
 
 
 def page_path(lib: Path, name: str) -> Path | None:
-    name = name.strip().split("/")[-1]
+    """The file of a page, from its id or its URL. Only a page that exists in
+    ``site/`` is returned: the name is looked up among them, never joined to a
+    path, so ``..``, a backslash or an absolute path cannot leave the folder."""
+    name = re.split(r"[\\/]", name.strip())[-1]
     for suffix in (".aspx", ".md"):
         if name.endswith(suffix):
             name = name[: -len(suffix)]
-    p = lib / "site" / f"{name}.md"
-    return p if p.is_file() else None
+    want = name.lower()
+    return next((p for p in (lib / "site").glob("*.md") if p.stem.lower() == want), None)
 
 
 def read(lib: Path, name: str) -> str | None:
