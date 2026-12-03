@@ -49,19 +49,19 @@ folder is not needed afterwards.
 ### By hand (any system, any application)
 
 The server runs straight from the repository with
-`uvx --from git+https://github.com/unige-biochem/ipa-mcp ipa-mcp`. **Run this once
+`uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`. **Run this once
 first**, with `--status` at the end: the first run downloads and builds it, which can
 take longer than an application waits for a server to start, and it shows whether the
 library was found. Then register it:
 
-- VS Code: [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_ipa--mcp-0098FF?logo=visualstudiocode)](https://vscode.dev/redirect/mcp/install?name=ipa&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Funige-biochem%2Fipa-mcp%22%2C%22ipa-mcp%22%5D%7D)
+- VS Code: [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_ipa--mcp-0098FF?logo=visualstudiocode)](https://vscode.dev/redirect/mcp/install?name=ipa&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Funige-biochem%2Fipa-mcp%40v0.1.0%22%2C%22ipa-mcp%22%5D%7D)
 - Claude Code, for every project, then start a new session:
-  `claude mcp add -s user ipa -- uvx --from git+https://github.com/unige-biochem/ipa-mcp ipa-mcp`
+  `claude mcp add -s user ipa -- uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`
 - Claude Desktop: *Settings, Developer, Edit config*, under `mcpServers`:
-  `"ipa": {"command": "uvx", "args": ["--from", "git+https://github.com/unige-biochem/ipa-mcp", "ipa-mcp"]}`,
+  `"ipa": {"command": "uvx", "args": ["--from", "git+https://github.com/unige-biochem/ipa-mcp@v0.1.0", "ipa-mcp"]}`,
   then quit and reopen it.
 - Anything else: command `uvx`, arguments
-  `--from git+https://github.com/unige-biochem/ipa-mcp ipa-mcp`.
+  `--from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`.
 
 The server finds the synced folder by itself (OneDrive's registry on Windows, the
 usual places on macOS). If it does not, set `IPA_LIBRARY` to the folder, or tell the
@@ -69,8 +69,9 @@ assistant where it is. The first time it matters, the assistant asks who you are
 which lab you are in, and remembers it in `~/.ipa-mcp/config.json`.
 
 **It is not on PyPI, and will not be:** it only makes sense for the department's
-site, so it is installed from git. `uvx ipa-mcp` alone does not work. To stay on
-one version, add it to the URL (`git+https://github.com/unige-biochem/ipa-mcp@v0.1.0`).
+site, so it is installed from git. `uvx ipa-mcp` alone does not work. Every command
+here, and the scripts, install one released version (the tag after `@`), never the
+latest commit: what you run is what was tested and tagged.
 
 ### If the tools do not show up
 
@@ -79,7 +80,7 @@ one version, add it to the URL (`git+https://github.com/unige-biochem/ipa-mcp@v0
   *Start* in VS Code.
 - **See what it says.** In Claude Code, `/mcp` lists the servers and their state, and
   `claude mcp get ipa` shows where `ipa` is registered.
-- **First start too slow.** Run `uvx --from git+https://github.com/unige-biochem/ipa-mcp ipa-mcp --status`
+- **First start too slow.** Run `uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp --status`
   once (or `check.bat`), then restart.
 - **"MCP server ipa already exists".** It is already registered: nothing to do. To
   replace it, `claude mcp remove ipa` first, or run `claude-code.bat` again.
@@ -87,8 +88,10 @@ one version, add it to the URL (`git+https://github.com/unige-biochem/ipa-mcp@v0
   registers it for the current folder only, and that entry wins there. In that
   folder, `claude mcp remove -s local ipa`, then add it with `-s user`.
 - **Library not found.** `--status` gives the setup steps; or set `IPA_LIBRARY`.
-- **Newer version.** `uvx` keeps what it built: run the `--status` command above with
-  `--refresh` after `uvx` (or the `.bat` again), then restart.
+- **Newer version.** Download the repository again and run the `.bat` again: the
+  scripts install the version they name. By hand, change the tag in the URL to the
+  newest one in the [list of versions](https://github.com/unige-biochem/ipa-mcp/tags),
+  then restart.
 
 ### Testing from a checkout
 

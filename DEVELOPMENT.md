@@ -54,7 +54,7 @@ at user scope, and say what to restart.
 ## Where it lives, and why not PyPI
 
 The server is only useful for the department's site, so it is **not published to
-PyPI**: users install it from git, `uvx --from git+https://github.com/unige-biochem/ipa-mcp ipa-mcp`.
+PyPI**: users install it from git, `uvx --from git+https://github.com/unige-biochem/ipa-mcp@v0.1.0 ipa-mcp`.
 The `Private :: Do Not Upload` classifier in `pyproject.toml` makes PyPI refuse an
 upload made by mistake; keep it.
 
@@ -69,10 +69,16 @@ The repository's home is GitHub; the GitLab project is kept as the facility's re
 
 ## Releasing
 
-1. Set the version in `pyproject.toml` and `manifest.json`.
+1. Set the version in `pyproject.toml` and `manifest.json`, and the tag in every install
+   URL: `$source` in `install/install.ps1`, the commands and the VS Code badge
+   (`%40v<version>`) in `readme.md`, and the line above.
 2. `uv run pytest`, `uv build` (checks the package builds; the wheel is not uploaded).
-3. Tag `v<version>` and push it to both remotes. Users who pin a version use
-   `git+https://github.com/unige-biochem/ipa-mcp@v<version>`; the others get `main`.
+3. Commit, tag `v<version>` and push both to both remotes, the tag with the commit:
+   the installers name the tag, so a pushed `main` without its tag breaks every install.
+
+**Users install a tag, never `main`.** A push to `main` reaches nobody until it is
+tagged and the install URLs name the tag. That keeps what runs on users' machines to
+reviewed, tested releases, and lets anyone see exactly which code a version is.
 4. Bundle for Claude Desktop: `npx @anthropic-ai/mcpb validate manifest.json`, then
    `npx @anthropic-ai/mcpb pack . ipa-mcp-<version>.mcpb`, attached to the GitHub release
    of the tag.
